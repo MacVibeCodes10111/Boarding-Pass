@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.1. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.2. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,12 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.2, saves that keep up:
+
+- **Big airlines sync again:** saves are packed about 15 times smaller, so even a very big airline fits in the cloud. One that was stuck on Syncing uploads by itself once you're on this version.
+- **No more quiet lost progress:** if your device's storage is ever too full to save, the game tells you, instead of losing what you played since. Autosaves are quicker too, since only the airline you're playing is written again.
+- **Clearer cloud status:** an airline that can't upload says Not synced instead of Syncing for ever, and one airline that can't upload no longer holds up the others.
 
 Version 3.8.1, routes by company:
 
