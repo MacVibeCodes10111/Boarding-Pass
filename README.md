@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.7.2. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.0. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,23 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.0, the whole game rebuilt:
+
+- **A new way round the game:** a tab bar with Fleet, Routes, Money, Online and More. Pages slide in, and Back takes you back (the back arrow, Escape, your browser's Back or a swipe on iPhone). On tablets and computers they open beside the map.
+- **One page for each aircraft:** its picture, its figures, its week of flights, its history and everything you can do with it, in one place. Every flight has its own page too.
+- **Airport cards:** tap an airport for a small card with its hub, your flights there, the weather and the local time, and Plan a route here.
+- **Search everything:** one search in the top bar (`/` or ⌘K on a computer) for airports, aircraft, types, flights and routes. It forgives a typo.
+- **An inbox:** the bell in the top bar keeps every message, and the bank's letters.
+- **Fleet and Routes at a glance:** Fleet opens on a card for each type in your livery. Routes opens on your routes by city pair, with how full they are and their profit a week.
+- **Easier scheduling:** the planner shows the profit a week and how full the flights will be before you schedule them. **Fill its day** repeats a round trip until the aircraft's day is full, **Copy** gives an aircraft's week to others, **Every day** runs a flight on all seven days, and removing flights can be undone for 8 seconds.
+- **Quicker with a big airline:** long lists only draw what's on screen, and the map does less work.
+- **Real airport traffic:** a tower plans every takeoff and landing on the real runways with real spacing (FAA rules in the US and Canada, ICAO elsewhere). Aircraft queue on the taxiway, hold in stacks over real beacons in proper racetrack patterns, and always get a stand. Your own flight times and money never change.
+- **The window view in 3D:** the wing is built from each aircraft's real wing and lit by the sun, with flaps, slats and spoilers that move and a wing that flexes. Your wingtips and engines wear your livery.
+- **Mountains:** 3D terrain in the 3D and window views, with a switch in the Map options (off on phones to begin with). Airports and the sea stay flat.
+- **Sounds and vibration** when things happen, with a switch in Appearance. Distances in nautical miles and feet, or kilometres and metres. Times are local, with UTC beside them.
+- **Your first route:** a new airline gets a short checklist in place of the tour.
+- **Fixes:** the A300, A310, A330 and A340 have their elevator back (3.7.2 took it away by mistake). Aircraft on the map no longer flash, and negative money reads −$1.20M.
 
 Version 3.7.2, smoother scheduling:
 
@@ -341,7 +358,7 @@ Nothing to do: the apps offer each new version when they start (2.28 or later). 
 
 - The game needs the internet for the map.
 - Your careers save themselves every minute and live in the app, not in this folder. To move a career between devices, use **Cloud saves**. Save files from older versions still open (**Import old save file** on the home screen), always as a new Sandbox career.
-- **3D view** (Map layers → 3D aircraft):
+- **3D view** (Map options → 3D):
   - Tilt and turn: right-drag on Windows, two-finger click and drag (or Control-drag) on a Mac.
   - Raise or lower the camera: hold the middle mouse button and drag, or Alt-drag (Option-drag on a Mac).
 

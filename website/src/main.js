@@ -76,7 +76,8 @@ function parseWhatsNew(md) {
   let cur = null;
   for (const raw of block.split('\n')) {
     const line = raw.trim();
-    const v = line.match(/^Version (\d+\.\d+(?:\.\d+)?):$/);
+    // "Version 3.0.3:" or, since 3.1, "Version 3.8.0, the whole game rebuilt:"
+    const v = line.match(/^Version (\d+\.\d+(?:\.\d+)?)(?:,[^:]*)?:$/);
     if (v) { cur = { version: v[1], items: [] }; out.push(cur); continue; }
     if (cur && line.startsWith('- ')) {
       const m = line.slice(2).match(/^\*\*(.+?)\*\*\s*(.*)$/);
