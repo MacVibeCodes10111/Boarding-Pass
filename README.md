@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.0. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.1. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,11 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.1, routes by company:
+
+- **Whose routes:** with a regional or cargo subsidiary, All my routes (in the Map options) draws each company's routes in its own colour, with a key, and can show just one company's.
+- **Smoother window view:** the wing outside the window takes much less drawing, so the view keeps up better, most of all on Macs and in Safari.
 
 Version 3.8.0, the whole game rebuilt:
 
