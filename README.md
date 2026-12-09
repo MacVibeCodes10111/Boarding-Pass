@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.2. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.3. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,11 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.3, your newest airline wins:
+
+- **An old copy can't replace a newer one:** if you play on two devices, opening an airline always uses the newest copy, and the game downloads the cloud's copy first when it's newer. If a device ever tries to upload an older copy over newer play from another device, the game asks you which version to keep instead of replacing it.
+- **Sharper logos in the window view:** the winglet outside the window is painted from your livery at full detail, so logos and lettering are crisp. A wingtip logo now shows on every type's winglet, sized to fit, and the pale streak where the winglet meets the wing is gone.
 
 Version 3.8.2, saves that keep up:
 
