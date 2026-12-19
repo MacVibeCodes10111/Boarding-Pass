@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.3. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.4. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,13 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.4, smoother and sharper:
+
+- **Much smoother:** the map, panning and the Fleet page run at a far steadier frame rate, most of all on phones and with a big airline. Saving, loading an airport's taxiways and painting liveries no longer hold the game up, and starting it no longer asks for hundreds of files that aren't there.
+- **Sharper aircraft pictures:** the livery editor (on a computer or tablet) and the big pictures use a more detailed copy of each aircraft, so doors, windows and small lettering are crisp. The Il-114-300 keeps its normal picture for now.
+- **Logos on top:** logos and text on a livery now sit on top of the windows, doors and panel lines instead of underneath them, and still follow the light on the fuselage.
+- **A realistic line ahead:** the line in front of the aircraft you select now goes straight to its destination airport. It no longer gives away the approach, the runway or the taxi route before the aircraft gets there. It works the same in 3D.
 
 Version 3.8.3, your newest airline wins:
 
