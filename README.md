@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.4. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.8.5. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,14 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.8.5, bug fixes:
+
+- **Add flights starts from the right airport:** when an aircraft flies different flights on different days, the game now follows its real week. It could think the aircraft ended somewhere it had already left, so Add flights, Fly straight back and the route in the fleet list were wrong.
+- **A full cabin fits:** a cabin exactly as long as the aircraft (43.1 of 43.1 m) is no longer refused.
+- **No more menus on top of each other:** with animations turned off on your device, switching tabs showed the old page over the new one for a moment.
+- **Smooth takeoffs and landings:** the 3D and window views no longer jump up at takeoff or drop at touchdown.
+- **Windows stay on top:** a livery's logos and text no longer cover the aircraft's windows.
 
 Version 3.8.4, smoother and sharper:
 
