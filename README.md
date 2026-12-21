@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.8.5. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.9.0. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,15 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.9.0, plan the whole week:
+
+- **Same flight, other days:** press Copy on an aircraft and pick **Other days** to give its flights to another aircraft on the days you choose, with the same flight numbers and times. One aircraft can fly Monday to Thursday and another Friday to Sunday. Days they share move over, and Undo puts both back.
+- **Shared flight numbers:** different aircraft can fly the same flight number, as long as it's on different days.
+- **Better nights:** sharper city lights and lit streets, and night that follows the mountains instead of lying flat over them. Looking out of the window near a city, you can see the ground again.
+- **Solid 3D buildings,** without the glitches.
+- **A new freighter:** the A330-200P2F. An A330-200 you own now converts to it.
+- **New pictures** for the A321neo, A321P2F, 727-200F and 777-8F, and a hushkit option for the 727-200F.
 
 Version 3.8.5, bug fixes:
 
