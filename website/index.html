@@ -42,14 +42,14 @@
           <div class="hero-copy">
             <h1>Run an airline.<br />Watch it fly.</h1>
             <p class="lede">
-              Boarding Pass is a free airline manager game. Pick a hub, buy your first aircraft and build a schedule, then watch every flight taxi out, take off
-              and cross a live map of the world, among thousands of other airlines' flights.
+              Boarding Pass is a free airline manager game. Pick a hub, lease your first aircraft and build a schedule, then watch every flight taxi out, take off
+              and cross a live map of the world, or ride along in the window seat.
             </p>
             <div class="cta">
               <a class="btn btn-play" href="https://play.boardingpass.my" data-play>Play in your browser</a>
               <a class="btn btn-ghost" href="#download" data-os-download>Download the app</a>
             </div>
-            <p class="fineprint">Free, no ads, no account needed. Works on phones, tablets and computers. Your careers save in your browser, and an optional account carries them between devices.</p>
+            <p class="fineprint">Free, with no ads. Works on phones, tablets and computers. A free account keeps your airlines, so you can carry on from any device.</p>
           </div>
 
           <a class="ticket" href="https://play.boardingpass.my" data-play data-ticket>
@@ -67,7 +67,7 @@
               <span class="ticket-places"><span data-t-from-city>Your hub</span><span>Anywhere</span></span>
               <span class="ticket-fields">
                 <span><small>Passenger</small><b data-t-passenger>You</b></span>
-                <span><small>Flight</small><b data-t-flight data-version-flight>BP 230</b></span>
+                <span><small>Flight</small><b data-t-flight data-version-flight>BP 390</b></span>
                 <span><small>Fare</small>Free</span>
                 <span><small>Seat</small>Any device</span>
               </span>
@@ -85,32 +85,38 @@
       <!-- The game -->
       <section id="features" class="section">
         <h2>What you'll be doing</h2>
-        <p class="section-lede">A tycoon game with a flight tracker built in. The money side is a real business to run; the map side is the reward for running it well.</p>
-        <div class="features">
-          <article>
-            <h3>Start at a real airport</h3>
-            <p><span data-airports>3,244</span> airports with scheduled service, each with its real runways, sized by the largest aircraft they take. Buy or lease from 98 aircraft types and fit out the cabin.</p>
-          </article>
-          <article>
-            <h3>Build the schedule</h3>
-            <p>Pick routes, departure times, days and fares. Demand depends on the cities, the distance and what you charge; the week view shows every aircraft's day at a glance.</p>
-          </article>
-          <article>
-            <h3>Watch every flight</h3>
-            <p>Your aircraft push back, taxi on the airport's real taxiways, take off from the runway the wind favours and land with the weather. Tilt into 3D to see them at cruising altitude.</p>
-          </article>
-          <article>
-            <h3>Share the sky</h3>
-            <p>Up to 10,000 other aircraft fly real airline routes around you, queue at the same runways and fight you for gates.</p>
-          </article>
-          <article>
-            <h3>Keep the books</h3>
-            <p>Weekly profit and cash flow, loans you can pay down a bit at a time, a bank that rewards milestones, and bankruptcy if you overreach.</p>
-          </article>
-          <article>
-            <h3>Play anywhere</h3>
-            <p>In the browser on a phone, tablet or computer, or as an app for Mac and Windows that keeps itself up to date. Add it to your home screen to play full screen.</p>
-          </article>
+        <p class="section-lede">Running a business: fares, leases, loans, and a bank that can close you down. The reward is watching it all fly.</p>
+        <div class="game">
+          <div class="features">
+            <article>
+              <h3>Start at a real airport</h3>
+              <p>{{airports}} airports with airline service, each with its real runways. Buy or lease from {{aircraft}} aircraft types and fit out the cabin.</p>
+            </article>
+            <article>
+              <h3>Build the schedule</h3>
+              <p>Pick the routes, times, days and fares. How many people fly depends on the cities, the distance and what you charge.</p>
+            </article>
+            <article>
+              <h3>Carry cargo</h3>
+              <p>Freighters fill up between the big cargo airports. Send one that's too big and it flies half empty.</p>
+            </article>
+            <article>
+              <h3>Paint your fleet</h3>
+              <p>Design a livery layer by layer or start from a ready-made one, and see it on every aircraft you fly.</p>
+            </article>
+            <article>
+              <h3>Take the window seat</h3>
+              <p>Follow a flight on the map, in 3D or from the cabin. The flaps, spoilers and wheels move when they should, by day and by night.</p>
+            </article>
+            <article>
+              <h3>Share the sky</h3>
+              <p>Other airlines' flights queue at your runways. Join an alliance, see your friends' aircraft on your map and trade used ones.</p>
+            </article>
+          </div>
+          <figure class="lineup">
+            <!--lineup-->
+            <figcaption>Six of the {{aircraft}}, to scale, in the colours you pick <a href="#pass">below</a>.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -150,7 +156,8 @@
                   <div class="pk-pops" data-pops></div>
                 </div>
               </div>
-              <p class="fineprint">The game uses these colours for its whole interface, and your aircraft fly in the highlight. You can change them any time in the game's Appearance menu.</p>
+              <img class="wear" data-paint="b787-9" src="/aircraft/b787-9.webp" width="1280" height="321" alt="A Boeing 787-9 in your colours" loading="lazy" />
+              <p class="fineprint">The game's menus and map use these colours. You can change them any time under Appearance, and paint each aircraft yourself in the livery editor.</p>
             </fieldset>
           </form>
           <div class="kiosk-out">
@@ -170,7 +177,7 @@
                 <span class="ticket-places"><span data-t-from-city>Your hub</span><span>Anywhere</span></span>
                 <span class="ticket-fields">
                   <span><small>Passenger</small><b data-t-passenger>You</b></span>
-                  <span><small>Flight</small><b data-t-flight data-version-flight>BP 230</b></span>
+                  <span><small>Flight</small><b data-t-flight data-version-flight>BP 390</b></span>
                   <span><small>Fare</small>Free</span>
                   <span><small>Seat</small>Any device</span>
                 </span>
@@ -195,7 +202,7 @@
       <!-- Route planner: two airports, the great circle, and the aircraft that can fly it -->
       <section id="route" class="section route">
         <h2>Plan a route</h2>
-        <p class="section-lede">Pick any two of the game's <span data-airports>3,244</span> airports to see how far apart they are and which aircraft can fly between them.</p>
+        <p class="section-lede">Pick any two of the game's {{airports}} airports to see how far apart they are and which aircraft can fly between them.</p>
         <div class="planner">
           <div class="planner-controls">
             <div class="field combo" data-combo="from">
@@ -224,7 +231,7 @@
       <!-- Download -->
       <section id="download" class="section">
         <h2>Play or download</h2>
-        <p class="section-lede">The browser version is the quickest way in. The apps are the same game, with saves that live on your computer.</p>
+        <p class="section-lede">The browser version is the quickest way in. The apps are the same game and the same account, so your airlines are in both.</p>
         <div class="downloads">
           <a class="dl dl-web" href="https://play.boardingpass.my" data-play>
             <span class="dl-name">In your browser</span>
@@ -261,8 +268,8 @@
           </div>
           <div class="board-rows" data-board>
             <div class="board-row" role="row">
-              <span role="cell" class="flight">BP 230</span>
-              <span role="cell">Play on any device, and the Boarding Pass website</span>
+              <span role="cell" class="flight">BP 390</span>
+              <span role="cell">Same flight, other days, Shared flight numbers</span>
               <span role="cell" class="status now">Boarding</span>
             </div>
           </div>
@@ -300,7 +307,7 @@
         <a href="https://github.com/MacVibeCodes10111/Boarding-Pass" rel="noopener">GitHub</a>
       </nav>
       <p class="foot-small">
-        Maps © CARTO, © OpenStreetMap contributors. Satellite imagery EOxCloudless by EOX IT Services GmbH. Airport data from OurAirports, routes from airline-route-data, population from GeoNames. Not
+        Maps © CARTO, © OpenStreetMap contributors. Satellite imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community, and EOxCloudless by EOX IT Services GmbH. Airport data from OurAirports, routes from airline-route-data, population from GeoNames. Not
         affiliated with any airline, aircraft maker or airport.
       </p>
     </footer>

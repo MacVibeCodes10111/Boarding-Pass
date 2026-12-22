@@ -132,7 +132,8 @@ function drawRoute(legs) {
 }
 
 // ------------------------------------------------------------ which aircraft can fly it
-const canFly = (m, nm, a, b) => m.range >= nm && m.rwy <= Math.min(a.rwy, b.rwy);
+// (as in the game: its range, and an airport with gates for its size, A to F)
+const canFly = (m, nm, a, b) => m.range >= nm && m.code <= a.code && m.code <= b.code;
 
 // Where airlines really stop on the longest trips; any big airport if none of these works
 const HUBS = new Set('DXB DOH AUH IST SIN HKG BKK KUL ICN NRT HND PVG PEK CAN TPE MNL DEL BOM LHR FRA CDG AMS MAD ZRH MUC FCO JFK LAX SFO ORD ATL DFW MIA YVR YYZ HNL MEX GRU SCL EZE BOG LIM PTY JNB ADD NBO CAI SYD MEL PER AKL'.split(' '));
@@ -194,7 +195,8 @@ async function update() {
     } else if (tooFar) {
       html += `<p class="ro-verdict is-no">Too far to fly nonstop: the longest range in the game is ${fmt(maxRange)} nm.</p>`;
     } else {
-      html += `<p class="ro-verdict is-no">In range, but the runway at ${esc(shortRwy.iata)} (${fmt(shortRwy.rwy)} ft) is too short for every aircraft that can fly this far.</p>`;
+      const small = from.code <= to.code ? from : to;
+      html += `<p class="ro-verdict is-no">In range, but the aircraft that fly this far are too big for ${esc(small.city || small.name)} (${esc(small.iata)}).</p>`;
     }
   }
   out.innerHTML = html;
@@ -209,7 +211,7 @@ async function update() {
     picks.push(m);
   }
   fit.innerHTML = picks.length
-    ? `<h3>Aircraft that can fly it</h3><p class="fit-lede">One of each family, the closest fit first. Range and runway as in the game.</p><ul class="fit-list">${picks
+    ? `<h3>Aircraft that can fly it</h3><p class="fit-lede">One of each family, the closest fit first. Range and airport size as in the game.</p><ul class="fit-list">${picks
         .slice(0, 12)
         .map(
           (m, i) =>

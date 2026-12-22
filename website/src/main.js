@@ -2,6 +2,7 @@
 // release, "What's new" from the README on GitHub (on a split-flap board), the
 // aircraft on the map, the boarding pass printer and the route planner.
 // Everything here is an extra: the page works (with plain links) without it.
+import { initFleet } from './fleet.js';
 import { initPass } from './pass.js';
 import { initRoute } from './route.js';
 import { reduceMotion } from './shared.js';
@@ -30,6 +31,9 @@ const touchDevice = navigator.maxTouchPoints > 1 || /iPhone|iPad|Android|Mobile/
 const isMac = !touchDevice && (/Mac/i.test(plat) || /Macintosh|Mac OS X/.test(ua));
 const isWin = !touchDevice && (/Win/i.test(plat) || /Windows NT/.test(ua));
 
+/** A version as a flight number: 3.9.0 is BP 390 */
+const flightOf = (v) => `BP ${[...v.split('.'), '0'].slice(0, 3).join('')}`;
+
 function fillDownloads(rel) {
   const assets = rel.assets || [];
   const find = (re) => assets.find((a) => re.test(a.name));
@@ -43,7 +47,7 @@ function fillDownloads(rel) {
     document.querySelectorAll(`[data-asset-file="${kind}"]`).forEach((el) => (el.textContent = `${kind === 'mac' ? '.dmg' : 'Installer (.exe)'}, ${mb(a)}`));
   }
   if (version) {
-    const flight = `BP ${version.split('.').slice(0, 2).join('')}`;
+    const flight = flightOf(version);
     // (a ticket showing your own airline keeps its own flight number)
     document.querySelectorAll('[data-version-flight]').forEach((el) => {
       el.dataset.versionValue = flight;
@@ -104,7 +108,7 @@ function fillBoard(versions, released) {
     const status = !isOut ? ['Coming soon', 'soon'] : isLatest ? ['Boarding', 'now'] : ['Departed', 'gone'];
     const firstSentence = (t) => t.replace(/\*\*/g, '').split(/(?<=\.)\s/)[0].replace(/\.$/, '');
     const what = v.items.map((i) => i.title).filter(Boolean).slice(0, 2).join(', ') || firstSentence(v.items[0]?.text ?? '');
-    return `<div class="board-row" role="row"><span role="cell" class="flight">BP ${v.version.split('.').slice(0, 2).join('')}</span><span role="cell">${inline(what)}</span><span role="cell" class="status ${status[1]}">${status[0]}</span></div>`;
+    return `<div class="board-row" role="row"><span role="cell" class="flight">${flightOf(v.version)}</span><span role="cell">${inline(what)}</span><span role="cell" class="status ${status[1]}">${status[0]}</span></div>`;
   });
   board.innerHTML = rows.join('');
   flap(board);
@@ -176,6 +180,7 @@ function flap(root) {
 })();
 
 initPass();
+initFleet();
 initRoute();
 
 (async () => {

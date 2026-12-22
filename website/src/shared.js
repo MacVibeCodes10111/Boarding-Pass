@@ -5,16 +5,16 @@
 // ------------------------------------------------------------ data (loaded once, when first needed)
 let airportsP = null;
 let aircraftP = null;
-/** [{ iata, name, city, cc, lat, lon, rwy, large }] */
+/** [{ iata, name, city, cc, lat, lon, rwy, large, code }]: code is the biggest aircraft size it takes, A to F */
 export const loadAirports = () =>
   (airportsP ??= fetch('/data/airports.json')
     .then((r) => r.json())
-    .then((rows) => rows.map(([iata, name, city, cc, lat, lon, rwy, large]) => ({ iata, name, city, cc, lat, lon, rwy, large: !!large }))));
-/** [{ name, family, range, cruise, rwy, seats, cargo, group, tons }] */
+    .then((rows) => rows.map(([iata, name, city, cc, lat, lon, rwy, large, code]) => ({ iata, name, city, cc, lat, lon, rwy, large: !!large, code }))));
+/** [{ name, family, range, cruise, rwy, seats, cargo, group, tons, code }] */
 export const loadAircraft = () =>
   (aircraftP ??= fetch('/data/aircraft.json')
     .then((r) => r.json())
-    .then((rows) => rows.map(([name, family, range, cruise, rwy, seats, cargo, group, tons]) => ({ name, family, range, cruise, rwy, seats, cargo: !!cargo, group, tons }))));
+    .then((rows) => rows.map(([name, family, range, cruise, rwy, seats, cargo, group, tons, code]) => ({ name, family, range, cruise, rwy, seats, cargo: !!cargo, group, tons, code }))));
 
 export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -113,14 +113,8 @@ export function hsvToHex(h, s, v) {
   return '#' + [f(5), f(3), f(1)].map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('');
 }
 
-/** The game's theme presets (keep in step with src/ui/theme.ts in the game) */
-export const LIVERIES = [
-  { id: 'night', name: 'Night shift', bg: '#0c1320', hl: '#f5a524' },
-  { id: 'studio-black', name: 'Studio black', bg: '#000000', hl: '#ff4f1f' },
-  { id: 'studio-white', name: 'Studio white', bg: '#ffffff', hl: '#2f54ff' },
-  { id: 'tarmac', name: 'Tarmac', bg: '#16171a', hl: '#ffd21f' },
-  { id: 'cockpit', name: 'Cockpit', bg: '#0b1210', hl: '#3ee08f' },
-];
+/** The looks a new airline can start with (from the game's own list, see tools/build-website-data.mjs) */
+export { LIVERIES } from './looks.js';
 export const POPS = ['#ff3b30', '#ff4f1f', '#ff9500', '#ffd21f', '#34c759', '#00c7be', '#0a84ff', '#2f54ff', '#5e5ce6', '#bf5af2', '#ff2d92', '#ffffff', '#000000'];
 
 // ------------------------------------------------------------ airport search box (ARIA combobox)

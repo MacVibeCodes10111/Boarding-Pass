@@ -6,10 +6,16 @@ import { LIVERIES, POPS, airportCombo, esc, hexToHsv, hsvToHex, inkOn, loadAirpo
 
 const PLAY = 'https://play.boardingpass.my';
 const KEY = 'bp-web-pass';
-const DEFAULT = { airline: '', code: '', hub: null, livery: 'night', bg: '#0c1320', hl: '#f5a524' };
+// No look picked yet: the ticket in this site's colours, and the game starts with its own
+const DEFAULT = { airline: '', code: '', hub: null, livery: '', bg: '#0c1320', hl: '#f5a524' };
 
 let pass = { ...DEFAULT, ...(store.get(KEY) || {}) };
-const isSet = () => !!(pass.airline || pass.code || pass.hub || pass.livery !== 'night');
+const isSet = () => !!(pass.airline || pass.code || pass.hub || pass.livery);
+
+/** The pass as it stands, and a call whenever it changes (the painted aircraft follow it) */
+export const currentPass = () => pass;
+const listeners = [];
+export const onPass = (f) => listeners.push(f);
 
 // ------------------------------------------------------------ helpers
 const codeOf = (p) => (p.code || (p.airline ? p.airline.replace(/[^A-Za-z]/g, '').slice(0, 2) : '') || 'BP').toUpperCase();
@@ -30,8 +36,8 @@ export function playUrl(p = pass) {
   if (cs.length >= 2) q.set('callsign', cs);
   if (p.hub) q.set('hub', p.hub.iata);
   const preset = LIVERIES.find((l) => l.id === p.livery && l.bg === p.bg && l.hl === p.hl);
-  if (preset && preset.id !== 'night') q.set('theme', preset.id);
-  else if (!preset) {
+  if (preset) q.set('theme', preset.id);
+  else if (p.livery) {
     q.set('bg', p.bg.slice(1));
     q.set('hl', p.hl.slice(1));
   }
@@ -98,6 +104,7 @@ function setupForm() {
   code.value = pass.code;
   const save = () => {
     store.set(KEY, pass);
+    listeners.forEach((f) => f(pass));
     renderTickets();
     renderLiveries();
   };
@@ -122,7 +129,7 @@ function setupForm() {
     box.innerHTML = LIVERIES.map((l) => {
       const on = pass.livery === l.id && pass.bg === l.bg && pass.hl === l.hl;
       return `<button type="button" role="radio" aria-checked="${on}" data-livery="${l.id}" class="livery"><span class="livery-sw" style="background:${l.bg}"><i style="background:${l.hl}"></i></span>${esc(l.name)}</button>`;
-    }).join('') + (LIVERIES.some((l) => pass.livery === l.id && pass.bg === l.bg && pass.hl === l.hl) ? '' : `<span class="livery is-custom" role="radio" aria-checked="true"><span class="livery-sw" style="background:${pass.bg}"><i style="background:${pass.hl}"></i></span>Your own</span>`);
+    }).join('') + (pass.livery !== 'custom' ? '' : `<span class="livery is-custom" role="radio" aria-checked="true"><span class="livery-sw" style="background:${pass.bg}"><i style="background:${pass.hl}"></i></span>Your own</span>`);
     form.querySelectorAll('[data-well]').forEach((w) => {
       const k = w.dataset.well;
       w.querySelector('.well-swatch').style.background = pass[k];
@@ -241,7 +248,7 @@ function setupPicker(form, onColour) {
 // ------------------------------------------------------------ save as image (drawn on a canvas, to share)
 async function savePng() {
   try {
-    await Promise.all(['800 64px Archivo', '700 24px Archivo', '500 20px Archivo'].map((f) => document.fonts?.load(f)));
+    await Promise.all(['700 64px "Barlow Condensed"', '700 24px Barlow', '400 20px Barlow'].map((f) => document.fonts?.load(f)));
   } catch {
     /* system font */
   }
@@ -306,7 +313,7 @@ async function savePng() {
   g.restore();
   const ink = '#131c2e';
   const soft = '#5a6680';
-  const font = (w, s) => `${w} ${s}px Archivo, system-ui, sans-serif`;
+  const font = (w, s) => (w === 800 ? `700 ${Math.round(s * 1.16)}px "Barlow Condensed", system-ui, sans-serif` : `${w === 700 ? 700 : 400} ${s}px Barlow, system-ui, sans-serif`);
   // Airline
   const code = codeOf(pass);
   g.fillStyle = pass.hl;

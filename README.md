@@ -4,7 +4,7 @@ A small airline manager game for Mac and Windows. Start an airline at a hub, buy
 
 Join the Discord! **[Discord](https://discord.gg/zCk6hcFkzf)**:
 
-Version 3.9.0. Free to play. See [Credits and licences](#credits-and-licences).
+Version 3.10.0. Free to play. See [Credits and licences](#credits-and-licences).
 
 ## Play
 
@@ -20,6 +20,17 @@ Or get the app for Mac or Windows from **[Releases](https://github.com/MacVibeCo
 The downloads aren't code-signed, so the first time you open the game, macOS or Windows asks whether to trust it. The release notes say what to click. After that, the game updates itself: see [What's new](#whats-new).
 
 ## What's new
+
+Version 3.10.0, logos on the map and a new view from the window:
+
+- **Your logo on the map:** your aircraft and your friends' now fly with their airline's logo and name under them. In the map menu, **Under aircraft** has five cards to pick from, from just the flight number to everything about the flight.
+- **A new view from the window:** new wings, wingtips, flaps and landing gear for each aircraft, softer and heavier landings, real satellite ground by day and night, and hills and buildings that stay whole.
+- **Better nights:** runway and approach lights, lit streets and cities that reach the horizon.
+- **Cabins drawn to scale:** see every seat on the plan, with more kinds of seat for each class, galleys, toilets, a bar and seat covers.
+- **A new livery editor,** with 19 more ready-made designs. Liveries no longer cover the windows.
+- **Cargo pays:** every big airport has cargo to win, and there's a list of where to fly.
+- **Tidier menus:** click or tap outside to close them, move the flight card where you like, and filter your searches.
+- **Smoother** map on phones, and smoother turns and climbs.
 
 Version 3.9.0, plan the whole week:
 
